@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ultimate Capture 隐私政策</title>
+  <style>
+    :root{color-scheme:light;--ink:#202522;--muted:#66716b;--line:#e5e9e6;--paper:#fff;--accent:#52735f}
+    *{box-sizing:border-box}body{margin:0;background:#f5f7f5;color:var(--ink);font:16px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(820px,calc(100% - 32px));margin:48px auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,5vw,52px)}
+    h1{font-size:30px;line-height:1.3;letter-spacing:-.03em;margin:0 0 8px}h2{font-size:19px;margin:30px 0 8px}p,li{color:#38413c}p{margin:8px 0}ul{padding-left:22px}
+    .meta{color:var(--muted);font-size:14px;margin-bottom:28px}.note{padding:14px 16px;background:#f4f7f4;border-left:3px solid var(--accent);border-radius:8px}
+    a{color:var(--accent)}footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Ultimate Capture 隐私政策</h1>
+  <div class="meta">开发者：TieHanhan　·　生效日期：2026 年 12 月 10 日</div>
+  <p>本政策说明 Ultimate Capture Chrome 扩展如何处理网页截图、桌面截图、屏幕录制、批量截图及相关设置数据。</p>
+
+  <h2>1. 本扩展处理哪些数据</h2>
+  <ul>
+    <li><strong>网页截图：</strong>当用户主动启动截图时，扩展会读取完成滚动截图所需的页面布局信息，并捕获用户指定网页当前显示的像素内容。截图记录可能包含页面标题、网址、创建时间、图像及用户编辑结果。</li>
+    <li><strong>批量截图：</strong>扩展处理用户主动输入的网址，并在后台打开对应网页执行截图。</li>
+    <li><strong>桌面截图与录屏：</strong>只有用户通过 Chrome 的屏幕来源选择器主动选择屏幕、窗口或标签页后，扩展才开始捕获。音频是否包含由用户自行选择。</li>
+    <li><strong>设置与语言偏好：</strong>扩展保存滚动截图参数、界面语言等设置。</li>
+    <li><strong>兼容性检查：</strong>用户主动运行时，扩展会读取页面结构、元素类型、滚动尺寸和位置，以及用于识别布局的少量 DOM 属性值，例如 id、class、data-testid、role、aria-label、placeholder 和 contenteditable 状态。这些属性值可能包含网站设置的短文本；扩展不读取页面正文、消息正文、input.value、textarea.value 或可编辑区域正文，也不读取 Cookie。报告仅保存在当前扩展会话中；用户复制或下载、分享前应自行检查报告内容。</li>
+  </ul>
+
+  <h2>2. 数据如何存储和使用</h2>
+  <p>截图、缩略图、编辑图层及相关历史记录保存在当前 Chrome 用户配置中的扩展本地 IndexedDB 数据库。偏好设置保存在 Chrome 扩展本地存储中；兼容性检查报告仅保存在当前扩展会话中。录屏过程使用浏览器提供的临时文件或内存缓冲，并通过 Chrome 下载功能导出。</p>
+  <p>图像处理、拼接、标注和导出均在用户设备上的浏览器中完成。扩展不提供账户登录，不包含广告、分析追踪或遥测，也不会把截图、录屏、网页内容、批量网址或诊断报告上传到 TieHanhan 的服务器或出售给第三方。</p>
+  <p>批量截图会请求用户本次输入的网址对应的站点访问权限；任务结束后，扩展会撤销本次任务中新授予的站点权限，不会主动撤销用户此前已有的站点授权。</p>
+
+  <h2>3. 权限的用途</h2>
+  <ul>
+    <li><strong>activeTab / scripting：</strong>在用户主动截图时访问当前网页，读取布局尺寸、控制滚动并显示区域选择工具。</li>
+    <li><strong>debugger：</strong>通过 Chrome DevTools 截图协议获取当前任务标签页的视口图像，支持高速度长截图和不切换前台标签页的批量截图。代码仅使用页面启用及截图命令；截图任务结束后会断开调试连接。Chrome 可能在连接期间显示调试提示条。该权限由 Chrome 作为高权限能力提示，用户应在了解后决定是否安装。</li>
+    <li><strong>可选网站访问权限：</strong>批量截图时仅申请用户填写的网址对应的 HTTP/HTTPS 站点权限。</li>
+    <li><strong>storage：</strong>保存扩展设置和会话内检查报告。</li>
+    <li><strong>downloads：</strong>把用户主动导出的图片、PDF 和录屏保存到本机下载位置。</li>
+    <li><strong>clipboardWrite：</strong>在用户主动点击复制时，将所选图像或报告写入剪贴板。</li>
+  </ul>
+
+  <h2>4. 数据共享与第三方</h2>
+  <p>扩展不会向开发者或其他第三方传输或共享上述数据，也不出售用户数据。批量截图会像普通浏览器访问一样向用户输入的网址发出网页请求；目标网站可能依据其自身政策处理这些访问请求，相关行为不由本扩展控制。</p>
+
+  <h2>5. 数据保留和删除</h2>
+  <p>截图历史会保留在本地，直到用户在扩展的“截图历史”页面删除单条记录或清空历史。导出的文件由用户在 Chrome 下载目录中自行管理。用户可以在 Chrome 扩展管理页面移除扩展或清除扩展数据；浏览器对扩展本地数据的清理方式以 Chrome 当前行为为准。</p>
+
+  <h2>6. 政策变更</h2>
+  <p>如扩展的数据处理方式发生变化，开发者会更新本政策，并在必要时通过扩展界面及 Chrome 网上应用店商品页向用户说明。</p>
+
+  <h2>7. 联系开发者</h2>
+  <p>开发者：TieHanhan。请使用 Chrome 网上应用店商品页中由开发者提供的支持或联系渠道。</p>
+
+  <p class="note">本扩展接触的数据仅用于实现网页与屏幕捕获这一单一用途。数据不会被用于广告、画像、销售或与截图功能无关的用途；其处理方式遵循 Chrome 网上应用店用户数据政策及 Limited Use 要求。</p>
+  <footer>Ultimate Capture · TieHanhan · 最后更新：2026 年 12 月 10 日</footer>
+</main>
+</body>
+</html>
